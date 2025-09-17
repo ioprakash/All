@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "name": "Politics",
+    "slug": "politics",
+    "description": "Political news"
+  },
+  {
+    "id": "2",
+    "name": "Business",
+    "slug": "business",
+    "description": "Business news"
+  },
+  {
+    "id": "3",
+    "name": "Technology",
+    "slug": "technology",
+    "description": "Tech news"
+  },
+  {
+    "id": "4",
+    "name": "Sports",
+    "slug": "sports",
+    "description": "Sports news"
+  }
+]

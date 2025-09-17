@@ -1,0 +1,17 @@
+{
+    "access_type": "Access Type\naccess_dev1",
+    "connection_mode": "Static IP",
+    "enable_disable": "N/A",
+    "vlan": "1212",
+    "wan_link_status": "Up",
+    "ipv4_address": "103.186.196.158",
+    "subnet_mask": "N/A",
+    "gateway": "N/A",
+    "primary_dns": "103.163.183.205",
+    "second_dns": "N/A",
+    "pon_link_status": "Up",
+    "tx_packets": "N/A",
+    "rx_packets": "N/A",
+    "dropped_packets": "N/A",
+    "err_packets": "N/A"
+}

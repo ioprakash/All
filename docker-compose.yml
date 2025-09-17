@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: dashboard-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - dashboard-network
+
+  app:
+    build: .
+    container_name: dashboard-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3002
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/dashboard?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      REFRESH_TOKEN_SECRET: your-refresh-token-secret-change-in-production
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongodb
+    networks:
+      - dashboard-network
+    volumes:
+      - ./logs:/app/logs
+
+  nginx:
+    image: nginx:alpine
+    container_name: dashboard-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
+    networks:
+      - dashboard-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  dashboard-network:
+    driver: bridge

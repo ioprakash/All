@@ -1,0 +1,94 @@
+[
+  {
+    "id": "1",
+    "title": "Breaking: Major Economic Summit Concludes",
+    "slug": "major-economic-summit-concludes",
+    "content": "World leaders gathered today to discuss global economic policies and trade agreements that will shape the future of international commerce.",
+    "excerpt": "World leaders discuss global economic policies in historic summit.",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-08-30T14:00:46.335Z",
+    "authorId": "1",
+    "categoryId": "2",
+    "author": {
+      "username": "admin"
+    },
+    "category": {
+      "name": "Business",
+      "slug": "business"
+    }
+  },
+  {
+    "id": "2",
+    "title": "AI Revolution in Healthcare Shows Promise",
+    "slug": "ai-revolution-healthcare-promise",
+    "content": "Artificial intelligence is transforming healthcare with breakthrough technologies that promise to revolutionize patient care and medical diagnosis.",
+    "excerpt": "AI breakthrough promises revolutionary healthcare advances.",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-08-30T14:00:46.336Z",
+    "authorId": "1",
+    "categoryId": "3",
+    "author": {
+      "username": "admin"
+    },
+    "category": {
+      "name": "Technology",
+      "slug": "technology"
+    }
+  },
+  {
+    "id": "3",
+    "title": "Championship Finals Set for Weekend",
+    "slug": "championship-finals-weekend",
+    "content": "The most anticipated sporting event of the year is set to take place this weekend as two powerhouse teams prepare for the ultimate showdown.",
+    "excerpt": "Championship finals promise exciting weekend of sports.",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-08-30T14:00:46.336Z",
+    "authorId": "1",
+    "categoryId": "4",
+    "author": {
+      "username": "admin"
+    },
+    "category": {
+      "name": "Sports",
+      "slug": "sports"
+    }
+  },
+  {
+    "id": "4",
+    "title": "New Legislation Passes with Bipartisan Support",
+    "slug": "new-legislation-bipartisan-support",
+    "content": "In a rare show of unity, lawmakers from both parties came together to pass significant legislation that addresses key national priorities.",
+    "excerpt": "Lawmakers unite to pass important national legislation.",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-08-30T14:00:46.336Z",
+    "authorId": "1",
+    "categoryId": "1",
+    "author": {
+      "username": "admin"
+    },
+    "category": {
+      "name": "Politics",
+      "slug": "politics"
+    }
+  },
+  {
+    "id": "5",
+    "title": "test ",
+    "slug": "test-",
+    "content": "dird;,a\ndalkmfdaS\nadmas\n4DMAW\ndasmdfas\ndmad\n",
+    "excerpt": "asjdokfajsKDF",
+    "status": "PUBLISHED",
+    "publishedAt": "2025-08-30T14:06:08.668Z",
+    "authorId": "1",
+    "categoryId": "1",
+    "author": {
+      "username": "admin"
+    },
+    "category": {
+      "id": "1",
+      "name": "Politics",
+      "slug": "politics",
+      "description": "Political news"
+    }
+  }
+]

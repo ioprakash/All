@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "username": "superuser",
+    "password": "$2a$10$cZnHVb0Jx.FGB3VLG48fb.6CkgtaUdtq5l0Sz9p65/l1jePeYXNl6",
+    "role": "superuser",
+    "email": "super@example.com",
+    "active": true
+  },
+  {
+    "id": 2,
+    "username": "admin",
+    "password": "$2a$10$aY/CFwDRC1ZODaeBj8caVuHEcaqAms7PaOKIPNU7Cz8FW0q8hd8se",
+    "role": "admin",
+    "email": "admin@example.com",
+    "active": true
+  },
+  {
+    "id": 3,
+    "username": "user",
+    "password": "$2a$10$WYbwJNiVKSZ9X/VNsdHSauuuovlHGtk8mDZ9VBNFzExwkfe92.vqu",
+    "role": "user",
+    "email": "user@example.com",
+    "active": true
+  },
+  {
+    "id": 4,
+    "username": "guest",
+    "password": "$2a$10$CK1wGYALbuYHnk1PmyQi4.1w8iOKnbbhprr8F87hDkk3tpxQ0lyXG",
+    "role": "guest",
+    "email": "guest@example.com",
+    "active": true
+  },
+  {
+    "id": 5,
+    "username": "admin123",
+    "password": "$2b$12$wZJQbRZd5fKH05NvsLcc4ujKFHWwyHSvKmsC7oRjuuqiB6cCXyY6G",
+    "role": "user",
+    "email": "admin123@gmail.com",
+    "active": true
+  }
+]

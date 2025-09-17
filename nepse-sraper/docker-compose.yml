@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  scraper:
+    build: .
+    container_name: nepse-scraper
+    restart: unless-stopped
+    volumes:
+      - ./data:/data  # Persist SQLite database
+      - ./logs:/app/logs  # Store logs
+    environment:
+      - TZ=Asia/Kathmandu
+      - TELEGRAM_BOT_TOKEN=your_bot_token
+      - TELEGRAM_CHAT_ID=your_chat_id
+    # For scheduling, uncomment the following:
+    # depends_on:
+    #   - scheduler
+    # networks:
+    #   - scraper-network
+
+  # Optional: Add a scheduler container if you prefer not to use cron
+  # scheduler:
+  #   image: alpine
+  #   container_name: nepse-scheduler
+  #   command: >
+  #     sh -c "echo '*/15 * * * * /usr/bin/docker exec nepse-scraper python scraper.py' > /etc/crontabs/root
+  #     && crond -f"
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   networks:
+  #     - scraper-network
+
+# networks:
+#   scraper-network:
+#     driver: bridge

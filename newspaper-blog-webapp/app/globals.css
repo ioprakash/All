@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Georgia', serif;
+  }
+}
+
+@layer components {
+  .newspaper-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  .hero-article {
+    grid-row: 1 / 3;
+  }
+  
+  .btn-primary {
+    @apply bg-accent text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors;
+  }
+  
+  .article-card {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow;
+  }
+  
+  .category-badge {
+    @apply inline-block bg-accent text-white text-xs px-2 py-1 rounded uppercase tracking-wide;
+  }
+}

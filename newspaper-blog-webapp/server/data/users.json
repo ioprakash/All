@@ -1,0 +1,9 @@
+[
+  {
+    "id": "1",
+    "email": "admin@newspaper.com",
+    "username": "admin",
+    "password": "$2a$10$pa./bqdBH1Ws8Pp5gCaZQ.dID48kIOoNVog6I71L0vSknWnWmS5BG",
+    "role": "ADMINISTRATOR"
+  }
+]
