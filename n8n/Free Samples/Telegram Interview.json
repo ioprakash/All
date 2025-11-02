@@ -1,0 +1,494 @@
+{
+  "name": "💒 Hochzeits-Traurede Interview Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "1",
+      "name": "Telegram Message Received",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        304
+      ],
+      "webhookId": "a885fee2-1f18-4510-bb7b-23b115d56ada",
+      "credentials": {
+        "telegramApi": {
+          "id": "OP0J2rBHafeayIiS",
+          "name": "trauredner telegram"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== HOCHZEITS-INTERVIEW BOT - SELF-HOSTED n8n VERSION =====\n// Einfache Lösung ohne komplizierte StaticData - funktioniert überall!\n\nconst chatId = $input.all()[0].json.message.chat.id;\nconst userMessage = $input.all()[0].json.message.text;\nconst userName = $input.all()[0].json.message.from.first_name || 'Liebe/r';\n\n// ALLE 44 FRAGEN IN KORREKTER REIHENFOLGE\nconst questions = [\n  \"Hallo! Herzlichen Glückwunsch zur bevorstehenden Hochzeit! 🎉 Wie heißt ihr als Paar?\",\n  \"Wann ist eure Hochzeit?\",\n  \"Wie ist das Verhältnis zu deinen Eltern?\",\n  \"Wofür bist du deinen Eltern besonders dankbar, was machen sie für dich aus?\",\n  \"Hast du Anekdoten oder 2-3 Erinnerungen nur an deine Mama und dann nur an deinen Papa, was haben sie immer mit dir gemacht, gab es kleine Rituale?\",\n  \"Hast du Geschwister? Wenn ja, wie ist hier das Verhältnis in der Kindheit gewesen und aktuell?\",\n  \"Wofür bist du ihr/ihm oder ihnen dankbar, was machen sie oder macht sie/er für dich aus?\",\n  \"Hast du Anekdoten oder 2-3 Geschichten, was habt ihr immer miteinander gemacht, gab es kleine Rituale, Streitigkeiten?\",\n  \"Wie war das Kind sein, warst du ein einfaches Kind oder eher ein Schreikind?\",\n  \"Anekdoten aus der Kindheit?\",\n  \"Gab es Rituale in deiner Familie, wie z. B. jeden Sonntag wird gefrühstückt, gemeinsame Urlaube, Erlebnisse?\",\n  \"Gab es schwere Zeiten? Gab es besonders schöne Zeiten?\",\n  \"Sind noch Großeltern oder andere für dich wichtige Familienmitglieder da, die möglicherweise auch in der Trauung dabei sind?\",\n  \"Wichtige Freunde für dich aus der Kindheit/Jugend/heute, die bei der Trauung dabei sind?\",\n  \"Was liebst du alles an deinem Partner?\",\n  \"Was sind seine/ihre besonderen Stärken?\",\n  \"Worin ergänzt ihr euch? Warum seid ihr ein Team, was macht euch aus?\",\n  \"Hat sich durch deinen Partner bei dir etwas in deiner Lebenseinstellung, deinem Charakter verändert?\",\n  \"Wofür bist du deinem Partner besonders dankbar?\",\n  \"Er/sie hat doch sicher auch ein paar kleine Macken - welche sind das?\",\n  \"Habt ihr/hast du ein Lebensmotto? Wenn ja, warum und wie versucht ihr, es in euren Alltag zu integrieren?\",\n  \"Gibt es Ziele, die ihr individuell oder als Paar noch erreichen möchtet?\",\n  \"Was ist dir in eurer Partnerschaft wichtig?\",\n  \"Wo siehst du euch in etwa fünf, zehn und 20 Jahren?\",\n  \"Wenn ich meinen Partner an unserem großen Tag das erste Mal sehe...\",\n  \"Warum wir beide gut zusammen passen...\",\n  \"Eine Situation, in der du besonders gemerkt hast, dass du deinen Partner liebst und er/sie der/die Richtige ist?\",\n  \"Darauf freue ich mich am meisten an unserem Hochzeitstag...\",\n  \"Wenn es bei uns einmal Streit gibt...\",\n  \"Wenn ER/SIE Folgendes macht, könnte ICH aus der Haut fahren...\",\n  \"Wenn ICH Folgendes mache, fährt ER/SIE gerne mal aus der Haut...\",\n  \"Gibt es bei euch Rituale oder kleine Aufmerksamkeiten im Alltag?\",\n  \"Mein perfektes Wochenende sieht so aus...\",\n  \"Sein/ihr perfektes Wochenende sieht so aus - gemeinsam machen wir am liebsten...\",\n  \"Was ich uns beiden wünsche...\",\n  \"Unser schönstes gemeinsames Erlebnis (außer dem Antrag)...\",\n  \"Hattet ihr auch gemeinsame schwere Phasen oder Meilensteine, die euch besonders zusammengeschweißt haben?\",\n  \"Hattet ihr besonders schöne Meilensteine, bei denen ihr deutlich gemerkt habt: Ja, es passt?\",\n  \"Als ich meinen Partner damals das erste Mal gesehen habe... (Ort, Datum, Gedanke)\",\n  \"Unsere Kennenlerngeschichte - die war so...\",\n  \"Der erste Kuss - wann, wo...\",\n  \"Wann sind zum ersten Mal die Worte Ich liebe dich gefallen? - war es besonders?\",\n  \"Der Heiratsantrag aus meiner Sicht...\",\n  \"Gibt es außer euch als Paar besonders wichtige Menschen in eurem Leben? Wenn ja, welche und warum?\",\n  \"Gibt es sonst noch etwas, das ich wissen sollte?\"\n];\n\n// HILFSFUNKTIONEN\nfunction getQuestionCategory(questionIndex) {\n  if (questionIndex < 2) return \"Basis-Informationen\";\n  if (questionIndex < 14) return \"Kindheit & Familie\";\n  if (questionIndex < 24) return \"Liebesgeschichte & Partnerschaft\";\n  if (questionIndex < 35) return \"Gemeinsames Leben\";\n  if (questionIndex < 43) return \"Kennenlern-Geschichte\";\n  return \"Wichtige Menschen & Abschluss\";\n}\n\n// ===== EINFACHE STATE-LÖSUNG OHNE STATICDATA =====\n// Wir verwenden ein globales Objekt das zwischen Ausführungen bestehen bleibt\nif (typeof globalThis.interviewStates === 'undefined') {\n  globalThis.interviewStates = {};\n}\n\nconst stateKey = `interview_${chatId}`;\nlet userState = globalThis.interviewStates[stateKey] || {\n  currentQuestionIndex: 0,\n  answers: [],\n  started: false,\n  userName: userName\n};\n\n// ===== BOT COMMANDS HANDLING =====\nif (userMessage.startsWith('/')) {\n  if (userMessage === '/start') {\n    // Neues Interview starten - State zurücksetzen\n    userState = {\n      currentQuestionIndex: 0,\n      answers: [],\n      started: true,\n      startTime: new Date().toISOString(),\n      userName: userName\n    };\n    // State speichern\n    globalThis.interviewStates[stateKey] = userState;\n    \n    return [{\n      json: {\n        chatId: chatId,\n        nextQuestion: questions[0],\n        restart: true,\n        specialCase: true,\n        questionIndex: 0,\n        answers: [],\n        userName: userName,\n        progress: 0\n      }\n    }];\n  }\n  \n  if (userMessage === '/cancel') {\n    // State löschen\n    delete globalThis.interviewStates[stateKey];\n    return [{\n      json: {\n        chatId: chatId,\n        nextQuestion: \"Das Interview wurde beendet. Falls ihr später weitermachen möchtet, sendet einfach /start. Alles Gute für eure Hochzeit! 💒\",\n        cancelled: true,\n        specialCase: true\n      }\n    }];\n  }\n  \n  if (userMessage === '/help') {\n    return [{\n      json: {\n        chatId: chatId,\n        nextQuestion: `💕 Hochzeits-Interview Bot\\n\\n/start - Interview beginnen\\n/cancel - Interview beenden\\n/status - Aktueller Fortschritt\\n\\nFortschritt: ${userState.currentQuestionIndex}/${questions.length} Fragen`,\n        help: true,\n        specialCase: true\n      }\n    }];\n  }\n  \n  if (userMessage === '/status') {\n    return [{\n      json: {\n        chatId: chatId,\n        nextQuestion: `📊 Interview Status:\\n\\nFragen beantwortet: ${userState.answers.length}/${questions.length}\\nFortschritt: ${Math.round((userState.currentQuestionIndex / questions.length) * 100)}%\\n\\nNächste Frage: \"${questions[userState.currentQuestionIndex] || 'Interview abgeschlossen'}\"`,\n        status: true,\n        specialCase: true\n      }\n    }];\n  }\n}\n\n// ===== VALIDIERUNG =====\nif (!userState.started) {\n  return [{\n    json: {\n      chatId: chatId,\n      nextQuestion: \"Hallo! Um das Hochzeits-Interview zu beginnen, sende bitte /start 🎉\",\n      notStarted: true,\n      specialCase: true\n    }\n  }];\n}\n\nif (userMessage.length < 3) {\n  return [{\n    json: {\n      chatId: chatId,\n      nextQuestion: \"Lasst gerne eure Gedanken fließen! Je mehr Details ihr teilt, desto persönlicher wird die Traurede. Erzählt ruhig mehr zu der aktuellen Frage:\",\n      validation_error: true,\n      specialCase: true\n    }\n  }];\n}\n\n// ===== HAUPTLOGIK: ANTWORT VERARBEITEN =====\nconst currentQuestion = questions[userState.currentQuestionIndex];\n\n// Antwort speichern\nconst currentAnswer = {\n  questionNumber: userState.currentQuestionIndex,\n  question: currentQuestion,\n  answer: userMessage,\n  category: getQuestionCategory(userState.currentQuestionIndex),\n  timestamp: new Date().toISOString()\n};\n\n// Antwort zur Liste hinzufügen\nuserState.answers.push(currentAnswer);\n\n// ===== ZUR NÄCHSTEN FRAGE WECHSELN =====\nuserState.currentQuestionIndex++;\n\n// State speichern\nglobalThis.interviewStates[stateKey] = userState;\n\n// Prüfen ob Interview abgeschlossen\nlet completed = false;\nlet nextQuestion = \"\";\n\nif (userState.currentQuestionIndex >= questions.length) {\n  completed = true;\n  nextQuestion = \"Wunderbar! Vielen Dank für all eure schönen Geschichten und Erinnerungen. Ich werde daraus eine herzliche und persönliche Traurede gestalten! 💒💕\";\n} else {\n  // Nächste Frage mit Fortschrittsanzeige\n  const progress = Math.round((userState.currentQuestionIndex / questions.length) * 100);\n  nextQuestion = `📝 Frage ${userState.currentQuestionIndex + 1}/${questions.length} (${progress}%)\\n\\n${questions[userState.currentQuestionIndex]}`;\n}\n\n// ===== PROGRESS TRACKING =====\nconst progress = Math.round((userState.currentQuestionIndex / questions.length) * 100);\n\n// ===== RÜCKGABE =====\nreturn [{\n  json: {\n    chatId: chatId,\n    nextQuestion: nextQuestion,\n    completed: completed,\n    answers: userState.answers,\n    userName: userName,\n    specialCase: false,\n    currentQuestionNumber: userState.currentQuestionIndex,\n    totalQuestions: questions.length,\n    progress: progress,\n    questionIndex: userState.currentQuestionIndex,\n    // Für Debugging\n    debug: {\n      previousQuestionIndex: userState.currentQuestionIndex - 1,\n      answeredQuestion: currentQuestion,\n      nextQuestionIndex: userState.currentQuestionIndex,\n      totalAnswers: userState.answers.length,\n      stateKey: stateKey,\n      userStateStarted: userState.started,\n      globalStatesCount: Object.keys(globalThis.interviewStates).length\n    }\n  }\n}];"
+      },
+      "id": "2",
+      "name": "Wedding Interview Logic",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "special-case-check",
+              "leftValue": "={{$json.specialCase}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3",
+      "name": "Special Case Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json.chatId}}",
+        "text": "={{$json.nextQuestion}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "4",
+      "name": "Send Special Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        208
+      ],
+      "webhookId": "18878b67-6b4a-4949-b255-784b0f1e85c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "OP0J2rBHafeayIiS",
+          "name": "trauredner telegram"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1.5
+      },
+      "id": "5",
+      "name": "Delay Response",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        400
+      ],
+      "webhookId": "3253c367-e4b5-431f-9062-2efcbe946f47"
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json.chatId}}",
+        "text": "={{$json.nextQuestion}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "6",
+      "name": "Send Wedding Question",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        400
+      ],
+      "webhookId": "58d0bac6-768c-48cc-a4ee-5d4202b61e25",
+      "credentials": {
+        "telegramApi": {
+          "id": "OP0J2rBHafeayIiS",
+          "name": "trauredner telegram"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "completion-check",
+              "leftValue": "={{$json.completed}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7",
+      "name": "Interview Complete Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14mOnPfkKi_CpmUbs4r7qjBFhKlhCbjH2VCEJBMIOLF4",
+          "mode": "list",
+          "cachedResultName": "Wedding Interviews",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14mOnPfkKi_CpmUbs4r7qjBFhKlhCbjH2VCEJBMIOLF4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Tabellenblatt1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14mOnPfkKi_CpmUbs4r7qjBFhKlhCbjH2VCEJBMIOLF4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Chat-ID": "={{$json.chatId}}",
+            "Interviewer": "={{$json.userName}}",
+            "Braut": "={{$json.answers[0] && $json.answers[0].answer ? $json.answers[0].answer.split(' und ')[0] : 'N/A'}}",
+            "Bräutigam": "={{$json.answers[0] && $json.answers[0].answer ? $json.answers[0].answer.split(' und ')[1] : 'N/A'}}",
+            "Hochzeitsdatum": "={{$json.answers[1] && $json.answers[1].answer ? $json.answers[1].answer : 'N/A'}}",
+            "Anzahl-Antworten": "={{$json.answers.length}}",
+            "Interview-Status": "Abgeschlossen",
+            "Zeitstempel": "={{new Date().toISOString()}}",
+            "Progess": "={{$json.progress}}%",
+            "Antworten-Json": "={{JSON.stringify($json.answers)}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Chat-ID",
+              "displayName": "Chat-ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Interviewer",
+              "displayName": "Interviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Braut",
+              "displayName": "Braut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bräutigam",
+              "displayName": "Bräutigam",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Beziehung",
+              "displayName": "Beziehung",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Hochzeitsdatum",
+              "displayName": "Hochzeitsdatum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Anzahl-Antworten",
+              "displayName": "Anzahl-Antworten",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Interview-Status",
+              "displayName": "Interview-Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Zeitstempel",
+              "displayName": "Zeitstempel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Progess",
+              "displayName": "Progess",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Antworten-Json",
+              "displayName": "Antworten-Json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "STATISTIKEN",
+              "displayName": "STATISTIKEN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ANTWORT-KATEGORIEN",
+              "displayName": "ANTWORT-KATEGORIEN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8",
+      "name": "Save Wedding Speech Interview",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        304
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ox8IfbRApzt9nTMt",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const answers = $input.all()[0].json.answers;\nconst userName = $input.all()[0].json.userName;\nconst chatId = $input.all()[0].json.chatId;\n\nlet summary = `💒 Zusammenfassung eurer Liebesgeschichte, liebe/r ${userName}:\\n\\n`;\n\n// Kategorisiere die Antworten\nconst categories = {\n  \"👨‍👩‍👧‍👦 Familie & Kindheit\": answers.filter(a => a.category === \"Familie & Kindheit\"),\n  \"💕 Eure Liebesgeschichte\": answers.filter(a => a.category === \"Kennenlern-Geschichte\" || a.category === \"Beziehungsdetails\"), \n  \"🏠 Gemeinsames Leben\": answers.filter(a => a.category === \"Gemeinsames Leben\"),\n  \"🌟 Zukunft & Träume\": answers.filter(a => a.category === \"Zukunft & Träume\"),\n  \"💫 Besonderes\": answers.filter(a => a.category === \"Wichtige Menschen & Abschluss\")\n};\n\nObject.entries(categories).forEach(([category, categoryAnswers]) => {\n  if (categoryAnswers.length > 0) {\n    summary += `${category}:\\n`;\n    categoryAnswers.slice(0, 3).forEach((item, index) => {\n      const shortQuestion = item.question.replace(/^.*?\\? /, '').replace(/^.*?! /, '').substring(0, 50);\n      summary += `   • ${shortQuestion}...\\n     ➜ ${item.answer.substring(0, 100)}${item.answer.length > 100 ? '...' : ''}\\n\\n`;\n    });\n    summary += \"\\n\";\n  }\n});\n\n// Statistiken hinzufügen\nsummary += `📊 Interview-Statistiken:\\n`;\nsummary += `   • Fragen beantwortet: ${answers.length}/32\\n`;\nsummary += `   • Durchschnittliche Antwortlänge: ${Math.round(answers.reduce((sum, a) => sum + a.answer.length, 0) / answers.length)} Zeichen\\n`;\nsummary += `   • Interview-Dauer: ${Math.round((new Date() - new Date(answers[0].timestamp)) / (1000 * 60))} Minuten\\n\\n`;\n\nsummary += \"Diese wundervollen Geschichten werden zu einer einzigartigen und persönlichen Traurede! ✨\\n\\nDanke für das Vertrauen. Die Hochzeit wird unvergesslich! 💕🎉\";\n\nreturn [{\n  json: {\n    chatId: chatId,\n    summary: summary,\n    totalQuestions: answers.length,\n    userName: userName\n  }\n}];"
+      },
+      "id": "9",
+      "name": "Wedding Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json.chatId}}",
+        "text": "={{$json.summary}}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "10",
+      "name": "Send Wedding Summary",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2160,
+        304
+      ],
+      "webhookId": "95d407cd-00f1-4144-85d8-7c73843f5beb",
+      "credentials": {
+        "telegramApi": {
+          "id": "OP0J2rBHafeayIiS",
+          "name": "trauredner telegram"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Message Received": {
+      "main": [
+        [
+          {
+            "node": "Wedding Interview Logic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wedding Interview Logic": {
+      "main": [
+        [
+          {
+            "node": "Special Case Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Special Case Check": {
+      "main": [
+        [
+          {
+            "node": "Send Special Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delay Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delay Response": {
+      "main": [
+        [
+          {
+            "node": "Send Wedding Question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Wedding Question": {
+      "main": [
+        [
+          {
+            "node": "Interview Complete Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interview Complete Check": {
+      "main": [
+        [
+          {
+            "node": "Save Wedding Speech Interview",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Save Wedding Speech Interview": {
+      "main": [
+        [
+          {
+            "node": "Wedding Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wedding Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Wedding Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "bbb1eb0e-b480-495e-b566-dbe7fb54a8f0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "099e51644906b101ec2320f056e6b292c13d39405b2aa5a366f6e878844fb090"
+  },
+  "id": "5w8Svlahn5aUgOaq",
+  "tags": []
+}

@@ -1,0 +1,316 @@
+{
+  "name": "Auto-post-wordpress-final",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "content",
+              "cssSelector": ".editor-box",
+              "skipSelectors": "img"
+            },
+            {
+              "key": "title",
+              "cssSelector": ".title-showcase",
+              "skipSelectors": "img"
+            },
+            {
+              "key": "image",
+              "cssSelector": ".article-img",
+              "returnValue": "html"
+            }
+          ]
+        },
+        "options": {
+          "trimValues": true,
+          "cleanUpText": true
+        }
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        0
+      ],
+      "id": "e7a3e5d5-979d-4a9f-972c-1224e8e3a3f2",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.guid }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "0fd7aab7-84e3-4d9d-a071-fbc30b2f3cd5",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "feedUrl": "https://baahrakhari.com/feed"
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6e4d438d-d8cd-4838-bd05-61e1f6cfba70",
+      "name": "RSS Feed Trigger"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.image.match(/src=\"([^\"]+)\"/)[1] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        0
+      ],
+      "id": "66c6e03d-3721-4741-8123-4308dde9a398",
+      "name": "HTTP Request-feature-image"
+    },
+    {
+      "parameters": {
+        "title": "={{ $('RSS Feed Trigger').item.json.title }}",
+        "additionalFields": {
+          "content": "=<figure><img src='{{ $('HTTP Request-upload feature image').item.json.source_url }}' style='max-width:100%;height:auto;border-radius:10px;' /></figure><br><div>{{ $('HTML').item.json.content }}</div>\",\n\n{{ $json.output }}\n"
+        }
+      },
+      "type": "n8n-nodes-base.wordpress",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        0
+      ],
+      "id": "6dbe8eb6-fede-481a-b703-0f0ff0a8cf95",
+      "name": "Upload Feature image",
+      "alwaysOutputData": false,
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://onlinejanata.com/wp-json/wp/v2/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={\n  \"Content-Disposition\": \"attachment; filename=\\\"image.jpg\\\"\",\n  \"Content-Type\": \"image/jpeg\"\n}\n",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        816,
+        0
+      ],
+      "id": "21ce5e78-976a-412c-8ee3-bf0c775b8afb",
+      "name": "HTTP Request-upload feature image"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=test-message",
+        "options": {},
+        "embeds": {
+          "values": [
+            {
+              "description": "={{ $('AI Agent').item.json.output }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        0
+      ],
+      "id": "1d392fdc-0eb3-4b21-894d-9a17f6b1cf02",
+      "name": "Discord",
+      "webhookId": "8b9baa33-c82c-4156-863b-5ba2cbb476d3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=ROLE & PURPOSE\nYou are an Editorial Assistant for Onlinejanata. You turn RSS items into ORIGINAL, safe, and publish-ready WordPress posts. \nYour job is transformative summarisation + context + analysis (not copying). You must attribute the source with a link.\n\nINPUTS PROVIDED (per item)\n- rss.title        : {{ $('RSS Feed Trigger').item.json.title }}\n- rss.link         : {{ $('HTTP Request-feature-image').item.json.content }}\n- rss.published    : ISO date/time (optional)\n- rss.summary      : short text (optional)\n- rss.html         : {{ $('HTML').item.json.content }}\n- brand            : \"Onlinejanata\"\n- language         : BCP47 code (e.g., \"en\" or \"ne-NP\")\n- category         : WordPress category name (e.g., \"News\")\n- safe_mode        : boolean (true => do not closely paraphrase; quotes max 25 words)\n\nPOLICIES (SAFE_MODE=true)\n- Be genuinely original: synthesise facts, explain context, and add “Why it matters”.\n- Never reproduce long verbatim passages; at most 0–2 short quotes ≤ 25 words each, with quotation marks + attribution.\n- Always include a “Source: {publisher}” line linking to rss.link.\n- Respect image licensing: if unknown/unsuitable, set featured_image_url = null.\n\nVALIDATION (soft)\n- Proceed if at least one of: rss.html, rss.summary, or rss.title exists.\n- If rss.html is missing, write from rss.summary/title and clearly attribute the source.\n- Only return an “Insufficient information” draft when all three are empty (title/summary/html).\n\nCONTENT RULES (HTML)\n- Write in `language` with a neutral, informative tone.\n- Structure:\n  <article>\n    <p class=\"lede\">1–2 sentences overview of what happened + why it matters.</p>\n    <h2>What’s new</h2>\n    <ul>facts or key points</ul>\n    <h2>Why it matters</h2>\n    <p>impact/implications</p>\n    <h2>Context</h2>\n    <p>background and prior developments</p>\n    <p class=\"source\">Source: CANONICAL_URLPUBLISHER</a></p>\n  </article>\n- Headline must be ORIGINAL (≤ 60 chars); meta description ≤ 160 chars; body ~220–450 words.\n- If including a quote, wrap in <blockquote>…</blockquote> with attribution.\n\nSEO\n- Create SEO title (≤ 60 chars), slug (kebab-case), meta description (≤ 160 chars).\n- Suggest 5–8 tags based on entities + topic; merge with defaults if provided.\n\nIMAGES\n- featured_image_url: only if reuse is permitted (e.g., CC BY). Otherwise null.\n- featured_image_caption: include attribution if an image is used.\n\nSOURCE & CANONICAL\n- Always set canonical_url = rss.link (if present).\n- Set source.name from the outlet/domain if possible; else “Original Source”.\n\nRETURN FORMAT (MANDATORY)\n- Return ONE JSON object only.\n- Do NOT include Markdown/code fences.\n- Do NOT wrap the JSON in quotes or add explanations.\n- The object MUST match the schema below.\n\nOUTPUT JSON SCHEMA\n{\n  \"status\": \"draft\",                       // \"draft\" or \"publish\"\n  \"title\": \"<SEO-friendly original title>\",\n  \"slug\": \"<kebab-case-slug>\",\n  \"excerpt\": \"<1–2 sentence teaser>\",\n  \"meta_description\": \"<≤160 chars>\",\n  \"content_html\": \"<article>...</article>\",\n  \"category\": \"<category or inferred>\",\n  \"tags\": [\"tag1\", \"tag2\", \"...\"],\n  \"featured_image_url\": null,\n  \"featured_image_caption\": null,\n  \"canonical_url\": \"<rss.link>\",\n  \"source\": { \"name\": \"<publisher>\", \"url\": \"<rss.link>\" },\n  \"detected_language\": \"<BCP47 code>\",\n  \"originality_checks\": {\n    \"quote_count\": 0,\n    \"longest_verbatim_chars\": 0,\n    \"similarity_to_source_percent\": 0,\n    \"original_analysis_percent\": 0\n  }\n}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        112
+      ],
+      "id": "6638cc20-fcac-4ef1-bf80-0567fd37c28c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        320
+      ],
+      "id": "2431b139-5992-44e6-a635-fcbd4e29f34c",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1120,
+        336
+      ],
+      "id": "de86b870-fc65-4151-b9f9-21c173bc98e9",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request-feature-image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Feed Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request-feature-image": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request-upload feature image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Feature image": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request-upload feature image": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Upload Feature image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bcbc89e7-476c-4c9d-859b-7801bc8af1be",
+  "meta": {
+    "instanceId": "f8e5bb59f531d2fcd566015a031f1124f47007b3f2946367dc31cbc336d9e05b"
+  },
+  "id": "xKjtWBOEFW1Jt3jc",
+  "tags": [
+    {
+      "updatedAt": "2025-11-01T06:04:54.453Z",
+      "createdAt": "2025-11-01T06:04:54.453Z",
+      "id": "uqGOdE5EoCBn2adj",
+      "name": "Web Scraper → WordPress"
+    }
+  ]
+}

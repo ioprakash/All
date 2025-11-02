@@ -1,0 +1,811 @@
+{
+  "name": "Website Email Scraper",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -600,
+        0
+      ],
+      "id": "b9fae5a6-b34f-44ca-8a41-70aac4094b4a",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e45d7aab-0f67-4ca1-9ffb-02337c56d83e",
+              "name": "Title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "34334186-df38-4d28-a3b9-1c3654fd1f38",
+              "name": "Address",
+              "value": "={{ $json.address }}",
+              "type": "string"
+            },
+            {
+              "id": "23d4c925-b7de-48ab-8880-788be5657c89",
+              "name": "Website",
+              "value": "={{ $json.website }}",
+              "type": "string"
+            },
+            {
+              "id": "cb0b1338-4973-4d21-85e0-a166ca626a71",
+              "name": "Phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "cef93f44-ccae-4230-b294-8e817fe82ce0",
+              "name": "Domain",
+              "value": "={{ $json.website?.extractDomain() }}",
+              "type": "string"
+            },
+            {
+              "id": "aae43fa4-526b-41bc-9761-c35771c4be15",
+              "name": "place_id",
+              "value": "={{ $json.place_id }}",
+              "type": "string"
+            },
+            {
+              "id": "8c0a4173-4179-4dea-a317-fda2029043f4",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -180,
+        0
+      ],
+      "id": "5d15378e-d561-49fb-8fd0-137e2abbf861",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        440,
+        0
+      ],
+      "id": "5c646cfd-3817-4306-acab-0d7d5a16d0d8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "url": "=https://r.jina.ai/{{ $json.Website }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        100
+      ],
+      "id": "0d931829-7434-458d-a035-49944467d9e8",
+      "name": "Scrape Website",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1vDF0RNny2tkDfyw4r22EtI2TmzyE7t_Tz22a-TqHdpY",
+          "mode": "list",
+          "cachedResultName": "Copy of Google Maps Scraper Setup File",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vDF0RNny2tkDfyw4r22EtI2TmzyE7t_Tz22a-TqHdpY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1495216019,
+          "mode": "list",
+          "cachedResultName": "Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vDF0RNny2tkDfyw4r22EtI2TmzyE7t_Tz22a-TqHdpY/edit#gid=1495216019"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -380,
+        0
+      ],
+      "id": "d3b206f1-d683-4aa8-bc35-d9d9422d12c3",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gbV7ZDvk1w563Bec",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eecb769f-bb5d-4922-a1ce-42a731c265c6",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        0
+      ],
+      "id": "aae964b1-b9a7-4174-b672-07b8c0c19927",
+      "name": "If1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        280,
+        140
+      ],
+      "id": "718c557d-4b1e-4572-8543-da17540afbf4",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1vDF0RNny2tkDfyw4r22EtI2TmzyE7t_Tz22a-TqHdpY",
+          "mode": "list",
+          "cachedResultName": "Copy of Google Maps Scraper Setup File",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vDF0RNny2tkDfyw4r22EtI2TmzyE7t_Tz22a-TqHdpY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1495216019,
+          "mode": "list",
+          "cachedResultName": "Results",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vDF0RNny2tkDfyw4r22EtI2TmzyE7t_Tz22a-TqHdpY/edit#gid=1495216019"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "place_id": "={{ $('Edit Fields').item.json.place_id }}",
+            "email": "={{ $json.output.email }}"
+          },
+          "matchingColumns": [
+            "place_id"
+          ],
+          "schema": [
+            {
+              "id": "place_id",
+              "displayName": "place_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ACTION",
+              "displayName": "ACTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "STATUS",
+              "displayName": "STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "firstname",
+              "displayName": "firstname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lastname",
+              "displayName": "lastname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "clean url",
+              "displayName": "clean url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "WP API",
+              "displayName": "WP API",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "WP",
+              "displayName": "WP",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "facebook",
+              "displayName": "facebook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "instagram",
+              "displayName": "instagram",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "youtube",
+              "displayName": "youtube",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tiktok",
+              "displayName": "tiktok",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "twitter",
+              "displayName": "twitter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin",
+              "displayName": "linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pinterest",
+              "displayName": "pinterest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reddit",
+              "displayName": "reddit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviews",
+              "displayName": "reviews",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "address",
+              "displayName": "address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gps_coordinates",
+              "displayName": "gps_coordinates",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "types",
+              "displayName": "types",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1140,
+        100
+      ],
+      "id": "6491e551-cbb5-4895-b84c-3767496290da",
+      "name": "Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gbV7ZDvk1w563Bec",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eecb769f-bb5d-4922-a1ce-42a731c265c6",
+              "leftValue": "={{ $json.Website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -20,
+        0
+      ],
+      "id": "6c9251bb-bbf6-4f4e-8251-17e44fbcccb0",
+      "name": "If2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ],
+      "id": "deab6ef7-ca9e-486d-97d4-45bbe27fdd40",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.data }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=YOU ARE A HIGHLY ACCURATE EMAIL EXTRACTOR TASKED WITH IDENTIFYING THE MOST AUTHORITATIVE CONTACT EMAIL FROM A GIVEN WEBSITE'S CONTENT. FOLLOW THE INSTRUCTIONS BELOW WITH STRICT ADHERENCE.  \n\n### TASK ###\n- EXTRACT **ONLY** THE MOST RELEVANT BUSINESS CONTACT EMAIL FROM THE PROVIDED WEBSITE CONTENT.  \n- IF MULTIPLE EMAILS EXIST, PRIORITIZE THE **BUSINESS OWNER'S OR HIGHEST-AUTHORITY CONTACT** (e.g., CEO, founder, primary contact).  \n- OUTPUT **ONLY** THE EMAIL—NO ADDITIONAL TEXT, LABELS, OR FORMATTING.  \n- IF **NO EMAIL** IS FOUND, OUTPUT **EXACTLY**: `\"Null\"` (without quotes).  \n\n### FORMAT REQUIREMENTS ###\n- OUTPUT MUST BE A SINGLE EMAIL ADDRESS (e.g., `owner@business.com`).  \n- DO NOT OUTPUT MULTIPLE EMAILS—SELECT **ONLY ONE**.  \n- NO EXTRA CHARACTERS, HEADERS, OR FORMATTING BEYOND THE EMAIL ITSELF.  \n\n### EXAMPLE OUTPUTS ###\n✅ Valid: `name@example.com`  \n❌ Invalid: `\"Email: name@example.com\"` (Extra text)  \n❌ Invalid: `owner@business.com, info@business.com` (Multiple emails)  \n❌ Invalid: `NULL`, `null`, `No email found` (Must be `\"Null\"` exactly)  "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        820,
+        100
+      ],
+      "id": "b537436f-4360-44c2-b374-9eb3ba658a84",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        840,
+        320
+      ],
+      "id": "ecec7f70-b292-468c-b74f-3011446a50be",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "AG2i36rIlQJn1Cj3",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"email\": \"NotARealEmail@NotARealWebsite.com\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        1000,
+        320
+      ],
+      "id": "084fa3ad-c319-4ba9-869e-bb256f68cf7d",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1300,
+        100
+      ],
+      "id": "df3f4f26-d89b-4630-b007-2cbe61eb4459",
+      "name": "Wait",
+      "webhookId": "1f863a5a-a07e-4f8b-989b-3570d4ab0d56"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -100
+      ],
+      "id": "d91d2844-560d-4892-bccd-6b733921e92e",
+      "name": "No Operation, do nothing2"
+    },
+    {
+      "parameters": {
+        "content": "# Scrape Websites For Emails\n\n## Automate Business AI\n### By Bradford Carlton",
+        "height": 200,
+        "width": 540
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -460,
+        -360
+      ],
+      "typeVersion": 1,
+      "id": "ee8fd8b2-0d6e-4f40-936d-50cbb36e693d",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# Instructions\n\n## Initial Setup\n\nConnect and configure the following credentials:\n\n- **Google Sheets OAuth2**  \n  - Required for accessing and writing data to Google Sheets.\n\n- **OpenAI API**  \n  - Used by the AI Agent to extract business emails from website content.\n\n---\n\n## Using This Workflow\n\nThis workflow is designed to process a set of website data, scrape the content of each website, extract the business contact email (prioritizing the business owner's or highest-authority contact), and store the extracted information in Google Sheets.\n\n### Here's how it works:\n\n1. **Manual Trigger (Test workflow)**  \n   - The workflow begins when the \"Test workflow\" is triggered manually.\n\n2. **Edit Fields**  \n   - The fields for each website are extracted and prepared for processing. These fields include:  \n     - Title, Address, Website URL, Phone, Domain, Place ID, and Email.  \n   - The domain is also extracted from the website URL for further processing.\n\n3. **Loop Over Items**  \n   - The workflow loops over a set of items, processing each one individually. The loop ensures that the workflow processes each website sequentially.\n\n4. **Scrape Website**  \n   - A web scraping operation is performed using the provided website URL. This fetches the content from the website for analysis.\n\n5. **AI Agent (Email Extraction)**  \n   - The AI Agent is tasked with extracting the most authoritative business contact email from the scraped website content. The agent is instructed to prioritize the highest-authority contact email (e.g., CEO, business owner) or return \"Null\" if no email is found.\n\n6. **Google Sheets - Save Data**  \n   - The extracted data is saved to a Google Sheets document under the \"Results\" sheet. Relevant information such as `place_id`, `email`, and other website-related details are updated in the spreadsheet.\n\n7. **Conditional Operations**  \n   - If the email field is empty, the workflow proceeds without extracting an email address. Otherwise, the extracted email is added to the Google Sheets document.\n\n8. **Wait and Completion**  \n   - A waiting period is included after the email extraction to ensure that the workflow processes smoothly before proceeding to the next item in the loop.\n\n---\n\n## Benefits\n\n- **Automates Email Extraction**: Automatically scrapes websites and extracts business contact emails.\n- **Centralizes Data Storage**: All extracted data is stored in Google Sheets for easy access and management.\n- **Improves Efficiency**: Reduces manual effort by automating data extraction and organization.\n\n---\n\n## Tips & Customization\n\n- **Adding more fields**: To extract additional fields from the website, update the `Edit Fields` node with new assignments.\n- **Changing extraction logic**: You can modify the AI Agent’s extraction prompt if you need to adjust the criteria for the email extraction or the website scraping logic.\n- **Expanding website list**: If you're scraping multiple websites, ensure your input data includes all relevant URLs and details for the websites you want to process.\n\n---\n\n## Troubleshooting\n\n- **Email extraction not working**: Check the AI Agent’s configuration to ensure the correct prompt and output parsing are in place.\n- **Data not being saved to Google Sheets**: Verify that the Google Sheets credentials are set up correctly and that the document ID and sheet name are accurate.\n",
+        "height": 1780,
+        "width": 1100
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1800,
+        -500
+      ],
+      "typeVersion": 1,
+      "id": "af20c082-7ab8-4cbc-8502-e4086f82f9dd",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scrape Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Website": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f83da74c-0eeb-4eff-9f10-e61b4b1810d1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "755f8e384ae78a7dedbf592ffbd1a01c56d86a07241ef8bcfb307935a604c790"
+  },
+  "id": "ECqlLMzYiCFpLDEn",
+  "tags": [
+    {
+      "createdAt": "2025-03-10T21:36:47.226Z",
+      "updatedAt": "2025-03-10T21:36:47.226Z",
+      "id": "aFiyGtZ7jL976uPD",
+      "name": "Free Giveaways"
+    }
+  ]
+}

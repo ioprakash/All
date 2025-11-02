@@ -1,0 +1,3814 @@
+{
+  "name": "Lease End | Ad Comment Moderator | Daily",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Action": "={{ $json.action }}",
+            "Reply": "={{ $json.reply }}",
+            "Confidence Score": "={{ $json.confidence_score }}",
+            "Reasoning": "={{ $json.reasoning }}",
+            "Category": "={{ $json.category }}",
+            "Comment ID": "={{ $json.commentId }}"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        3400,
+        -40
+      ],
+      "id": "881b1984-7854-4298-b36f-103a6829eab0",
+      "name": "Post DSPy Response",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2520,
+        110
+      ],
+      "id": "1e9388fc-546a-4638-b4ed-af222349ad8d",
+      "name": "Wait",
+      "webhookId": "50f31712-b25c-4d3c-bbb6-5a85e22d9e12"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/{{ $json[\"Object Story ID\"] }}/comments?filter=stream",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "100"
+            },
+            {
+              "name": "since",
+              "value": "={{Math.floor(Date.now() / 1000) - (86400*2)}}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "responseContainsNextURL",
+              "nextURL": "={{$response.body.paging.next}}",
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ !$response.body.paging?.next }}",
+              "limitPagesFetched": true,
+              "maxRequests": 20,
+              "requestInterval": 3000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        -40
+      ],
+      "id": "6426ff38-cf62-4a1d-9d06-62310eb9dbd7",
+      "name": "FB API | Get Comments",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ah6FfhJgdQAAPfTk",
+          "name": "Facebook Graph account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dspy-fastapi-api-production.up.railway.app/fb-posts/add",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ad_account_name\": \"Lease End\",\n  \"campaign_name\": \"{{ $json.adset.campaign.name }}\",\n  \"ad_set_name\": \"{{ $json.adset.name }}\",\n  \"ad_name\": \"{{ $json.name }}\",\n  \"page_id\": \"{{ $json.creative.effective_object_story_id.split('_')[0] }}\",\n  \"post_id\": \"{{ $json.creative.effective_object_story_id.split('_')[1] }}\",\n  \"object_story_id\": \"{{ $json.creative.effective_object_story_id }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        -40
+      ],
+      "id": "dd1569a6-4c20-400f-b27d-30cf81a71baf",
+      "name": "DSPy API | Add New Post ID's"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_403880778054549/ads",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "id,name,creative{object_story_spec,effective_object_story_id},effective_status,created_time,adset{name,targeting{publisher_platforms},campaign{name}}"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "pagination": {
+            "pagination": {
+              "paginationMode": "responseContainsNextURL",
+              "nextURL": "={{$response.body.paging.next}}",
+              "limitPagesFetched": true,
+              "maxRequests": 20,
+              "requestInterval": 1000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        100,
+        -40
+      ],
+      "id": "0f0041c2-e83e-449d-ab7e-914dea8d4364",
+      "name": "FB API | Get New Posts",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ah6FfhJgdQAAPfTk",
+          "name": "Facebook Graph account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://dspy-fastapi-api-production.up.railway.app/fb-posts",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        -40
+      ],
+      "id": "0dd8dd67-332f-4554-88f9-52c47dd0cc0d",
+      "name": "DSPy API | Get All Active Post ID's",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1860,
+        -40
+      ],
+      "id": "2082b3c4-3cb5-4d7d-b165-389ddd8849e9",
+      "name": "Parse All Comments"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1420,
+        -40
+      ],
+      "id": "8351299b-a858-45dc-a560-d0e673695ac6",
+      "name": "Parse All Post ID's"
+    },
+    {
+      "parameters": {
+        "jsCode": "let allPosts = [];\n\n// Iterate through each item containing multiple posts\nfor (const item of $input.all()) {\n  const posts = item.json.data || [];\n  \n  // Add each individual post to the array\n  allPosts.push(...posts);\n}\n\n// Return each post as individual item\nreturn allPosts.map(post => ({ json: post }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -40
+      ],
+      "id": "99c41793-fc6c-421f-8b25-c4af8c2fe646",
+      "name": "Parse New Post ID's"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "id",
+              "field2": "Comment ID"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2300,
+        110
+      ],
+      "id": "cbfba881-981e-4008-a821-3e2dbfb49563",
+      "name": "Confirm Unreplaced Comments"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.adset.targeting.publisher_platforms }}",
+                    "rightValue": "facebook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "58b912ad-b1a8-40c5-9571-fe255aa30a73"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "facebook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a0ce8e1d-d574-4f10-a997-48df4d8cfebb",
+                    "leftValue": "={{ $json.adset.targeting.publisher_platforms }}",
+                    "rightValue": "instagram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "instagram"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        760,
+        -40
+      ],
+      "id": "2c645d07-747c-473e-b6a3-2b6e3a9f0692",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Created Time": "={{ $json.created_time }}",
+            "Message": "={{ $json.message }}",
+            "Comment ID": "={{ $json.id }}",
+            "Ad Link": "=https://www.facebook.com/100077432503204/posts/{{ $json.id.split('_')[0] }}",
+            "Page ID": "100077432503204",
+            "Post ID": "={{ $json.id.split('_')[0] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2740,
+        110
+      ],
+      "id": "24a82265-3f0a-4394-9108-992e4f3377a8",
+      "name": "Post Comment Mod Log",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2080,
+        160
+      ],
+      "id": "caad1532-eac3-4c90-8267-f79ba373e417",
+      "name": "Check Comment Mod Log",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input items (comments)\nconst allComments = $input.all();\nconsole.log(`🔍 Total input comments: ${allComments.length}`);\n\n// Calculate 24 hours ago timestamp\nconst twentyFourHoursAgo = new Date();\ntwentyFourHoursAgo.setHours(twentyFourHoursAgo.getHours() - 24);\nconsole.log(`📅 Filtering comments newer than: ${twentyFourHoursAgo.toISOString()}`);\n\n// First, find all post IDs where Lease End has commented\nconst postIdsWithLeaseEndReplies = new Set();\nfor (const item of allComments) {\n  const comment = item.json;\n  \n  // If this comment is from Lease End, mark this post ID as having a Lease End reply\n  if (comment.from && comment.from.name === \"Lease End\") {\n    postIdsWithLeaseEndReplies.add(comment.id);\n    console.log(`🚫 Found Lease End comment in post: ${comment.id}`);\n  }\n}\nconsole.log(`📊 Found ${postIdsWithLeaseEndReplies.size} posts with Lease End replies`);\n\n// Filter out comments from posts where Lease End has replied AND older than 14 days\nconst filteredComments = allComments.filter(item => {\n  const comment = item.json;\n  \n  // Skip if this post has any Lease End replies\n  if (postIdsWithLeaseEndReplies.has(comment.id)) {\n    return false;\n  }\n  \n  // Skip if older than 24 hours\n  if (comment.created_time) {\n    const commentDate = new Date(comment.created_time);\n    if (commentDate < twentyFourHoursAgo) {\n      return false;\n    }\n  }\n  \n  return true;\n});\n\n// Remove duplicates by message content\nconst seenMessages = new Set();\nconst uniqueComments = filteredComments.filter(item => {\n  const comment = item.json;\n  const message = comment.message || '';\n  \n  // Skip if we've seen this exact message before\n  if (seenMessages.has(message)) {\n    return false;\n  }\n  \n  seenMessages.add(message);\n  return true;\n});\n\nconsole.log(`✅ Final results:`);\nconsole.log(`   - Started with: ${allComments.length} comments`);\nconsole.log(`   - Removed posts with Lease End replies: ${postIdsWithLeaseEndReplies.size} posts`);\nconsole.log(`   - After 24-hour filter: ${filteredComments.length} comments`);\nconsole.log(`   - After message deduplication: ${uniqueComments.length} comments`);\nconsole.log(`   - Removed ${filteredComments.length - uniqueComments.length} duplicate messages`);\n\nreturn uniqueComments;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        -40
+      ],
+      "id": "759e2c1a-d383-46cc-a38e-99f17e3d831d",
+      "name": "Filter By Unreplied Comments",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -120,
+        120
+      ],
+      "id": "6b831e69-6ec5-49d2-9eb4-5b8d28e33230",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3180,
+        110
+      ],
+      "id": "9e159482-1901-4f3d-9065-7d281f84ea7b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calculate the cutoff date (14 days ago)\nconst cutoffDate = new Date();\ncutoffDate.setDate(cutoffDate.getDate() - 14);\nconst cutoffTime = cutoffDate.getTime();\n\n// Get all input items\nconst allItems = $input.all();\nconsole.log(`Processing ${allItems.length} items`);\n\n// Filter efficiently using built-in filter method\nconst recentPosts = allItems.filter(item => {\n  const createdTime = new Date(item.json.created_time).getTime();\n  return createdTime >= cutoffTime;\n});\n\nconst removedCount = allItems.length - recentPosts.length;\n\nconsole.log(`KEPT: ${recentPosts.length} posts`);\nconsole.log(`REMOVED: ${removedCount} posts`);\nconsole.log(`CUTOFF: ${cutoffDate.toISOString()}`);\n\nreturn recentPosts;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        -40
+      ],
+      "id": "9d75fe62-92be-4955-a18c-d8c515e3a0d8",
+      "name": "Filter Past 14 Days"
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2960,
+        110
+      ],
+      "id": "b98c7a2f-54a1-46ba-9bdb-360474492969",
+      "name": "Wait 2",
+      "webhookId": "7b6cccff-390b-4df5-89ea-ec7e081c4301"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dspy-fastapi-api-production.up.railway.app/process-comment",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "comment",
+              "value": "={{ $json.Message }}"
+            },
+            {
+              "name": "commentId",
+              "value": "={{ $json['Comment ID'] }}"
+            },
+            {
+              "name": "created_time",
+              "value": "={{ $json['Created Time'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3400,
+        160
+      ],
+      "id": "72d96cee-c00d-47c9-9949-e15609c3b615",
+      "name": "DSPy API | Post Comment"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        100,
+        1100
+      ],
+      "id": "ea79d766-2f52-40e6-b220-a7dff210788f",
+      "name": "Check Feedback",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Category": "={{ $json.category }}",
+            "Action": "={{ $json.action }}",
+            "Reply": "={{ $json.reply }}",
+            "Confidence Score": "={{ $json.confidence_score }}",
+            "Approved": "={{ $json.approved }}",
+            "Version": "={{ $json.version }}",
+            "Reasoning": "={{ $json.reasoning }}",
+            "Comment ID": "={{ $json.commentId }}"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        980,
+        1240
+      ],
+      "id": "c0e93cd8-ae4a-41d5-a805-38ef07535007",
+      "name": "Append Revised Response",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Check Feedback').item.json.Action }}",
+                    "rightValue": "leave_alone",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "57524ec8-57ab-4e0c-b101-01f1bbac8aad"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Leave Alone"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1473f99e-075d-460e-b5aa-87e1938a36d7",
+                    "leftValue": "={{ $('Check Feedback').item.json.Action }}",
+                    "rightValue": "delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9baf229b-88a1-44ef-9443-52044067c1df",
+                    "leftValue": "={{ $('Check Feedback').item.json.Action }}",
+                    "rightValue": "react",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "React"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b82d973c-c5aa-4b9d-8e6d-3ab377a8a494",
+                    "leftValue": "={{ $('Check Feedback').item.json.Action }}",
+                    "rightValue": "respond",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Respond"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1640,
+        980
+      ],
+      "id": "2e5f8335-ac42-460c-a873-5549823c3966",
+      "name": "Branch Approved Action"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c8e90321-ad62-4e99-839e-e69db52ed29e",
+              "leftValue": "={{ $('Check Feedback').item.json.Executed }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1420,
+        1000
+      ],
+      "id": "5d89e65f-48ce-4f0f-a06e-542a02a7189e",
+      "name": "Check if New Posted Action"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "691664a4-e4ff-42aa-8232-ff7624737af5",
+              "leftValue": "={{ $json[\"Saved to Training\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        540,
+        1000
+      ],
+      "id": "0f022693-97d8-4310-b07b-d71f1faddbc1",
+      "name": "Check if Saved to Training"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dspy-fastapi-api-production.up.railway.app/process-feedback",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "original_comment",
+              "value": "={{ $json.Message }}"
+            },
+            {
+              "name": "original_response",
+              "value": "={{ $json.Reply }}"
+            },
+            {
+              "name": "original_action",
+              "value": "={{ $json.Action }}"
+            },
+            {
+              "name": "feedback_text",
+              "value": "={{ $json['Feedback Text'] }}"
+            },
+            {
+              "name": "commentId",
+              "value": "={{ $json['Comment ID'] }}"
+            },
+            {
+              "name": "current_version",
+              "value": "={{ $json.Version }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        1240
+      ],
+      "id": "290d7548-87a4-455f-9213-2e8459716a26",
+      "name": "DSPy API | Process Feedback",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dspy-fastapi-api-production.up.railway.app/approve-response",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "original_comment",
+              "value": "={{ $json.Message }}"
+            },
+            {
+              "name": "action",
+              "value": "={{ $json.Action }}"
+            },
+            {
+              "name": "reply",
+              "value": "={{ $json.Reply }}"
+            },
+            {
+              "name": "reasoning",
+              "value": "={{ $json.Reasoning }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        920
+      ],
+      "id": "256207c5-9245-4093-9b5e-2c73d70bb29f",
+      "name": "DSPy API | Save to Training Data"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://graph.facebook.com/v23.0/{{ $json['Comment ID'] }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2080,
+        520
+      ],
+      "id": "3d703333-4062-46e6-a809-bbcc2419d7df",
+      "name": "FB API | Delete",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ah6FfhJgdQAAPfTk",
+          "name": "Facebook Graph account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Saved to Training": "true",
+            "Comment ID": "={{ $('Check if Saved to Training').item.json['Comment ID'] }}"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1200,
+        920
+      ],
+      "id": "f5e5593c-9989-4601-87ee-3ebaabe62efd",
+      "name": "✔ Saved to Training",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6c47e8e-564e-4201-8624-9d5965ae5043",
+              "leftValue": "={{ $json.success.toString() }}",
+              "rightValue": "=true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2300,
+        520
+      ],
+      "id": "653f0ed7-3db4-4510-8bc0-27090226b94f",
+      "name": "Check if Action Successful"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Comment ID": "={{ $('Check if Saved to Training').item.json['Comment ID'] }}",
+            "Executed": "true"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2960,
+        520
+      ],
+      "id": "b10c1ba7-d3de-4b83-b358-d77efd40d3f6",
+      "name": "✔ Executed",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $json['Comment ID'] }}/likes",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2080,
+        960
+      ],
+      "id": "42bfdaa2-5375-4457-8dd1-cb28059f84b8",
+      "name": "FB API | React",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ah6FfhJgdQAAPfTk",
+          "name": "Facebook Graph account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $json['Comment ID'] }}/comments",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $('Check if Saved to Training').item.json.Reply }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        1460
+      ],
+      "id": "6a532e8d-4d97-43b6-9cc5-c2881530c7fb",
+      "name": "FB API | Respond",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "Ah6FfhJgdQAAPfTk",
+          "name": "Facebook Graph account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b5757a86-70e6-4abe-8f9f-4e00146f8e63",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2300,
+        1120
+      ],
+      "id": "87a4c7c7-8ae8-4857-be20-5c4ec681c197",
+      "name": "Check if Successful Action"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Comment ID": "={{ $('Check if Saved to Training').item.json['Comment ID'] }}",
+            "Executed": "false"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2960,
+        720
+      ],
+      "id": "1b7b0aca-8bde-46bb-9b57-1416dc8e0f8d",
+      "name": "Report Error",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Comment ID": "={{ $('Check if Saved to Training').item.json['Comment ID'] }}",
+            "Executed": "true"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2520,
+        1060
+      ],
+      "id": "4dd8c779-62df-4592-8c34-c0f325cd8f2d",
+      "name": "✔ Executed | 2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ",
+          "mode": "list",
+          "cachedResultName": "Lease End | Comment Moderation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1992319363,
+          "mode": "list",
+          "cachedResultName": "Facebook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit#gid=1992319363"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Comment ID": "={{ $('Check if Saved to Training').item.json['Comment ID'] }}",
+            "Executed": "false"
+          },
+          "matchingColumns": [
+            "Comment ID"
+          ],
+          "schema": [
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Page ID",
+              "displayName": "Page ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post ID",
+              "displayName": "Post ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Comment ID",
+              "displayName": "Comment ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Link",
+              "displayName": "Ad Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasoning",
+              "displayName": "Reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Approved",
+              "displayName": "Approved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback Text",
+              "displayName": "Feedback Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Version",
+              "displayName": "Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Saved to Training",
+              "displayName": "Saved to Training",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Executed",
+              "displayName": "Executed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2520,
+        1260
+      ],
+      "id": "46b652bc-bdc6-4d79-bc65-6e20a101d927",
+      "name": "Report Error | 2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YQgsNhW7KnspcPsD",
+          "name": "Google Sheets account | Personal"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2520,
+        1520
+      ],
+      "id": "c15c4d5d-0503-4eb8-9a86-82be857d14fc",
+      "name": "5 Sec Wait",
+      "webhookId": "a3e1486e-bedf-4777-b48e-564050085443"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2080,
+        1440
+      ],
+      "id": "f716845c-b6e8-45db-afd4-9af276555a2a",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Approved }}",
+                    "rightValue": "yes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f176dd6f-1ae6-41b4-99da-be361a305b63"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Approved"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "711b357d-7b83-406f-a7e9-bf01e89dc2ab",
+                    "leftValue": "={{ $json.Approved }}",
+                    "rightValue": "pending",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Pending"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "983f0cca-42aa-4351-905c-761b23ae61f2",
+                    "leftValue": "={{ $json.Approved }}",
+                    "rightValue": "no",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not Approved"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7cc5b189-32a8-4fdf-8e55-b5bf4a05f68c",
+                    "leftValue": "={{ $json.Approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notExists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Empty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        320,
+        1200
+      ],
+      "id": "a9d4b714-6ca8-4450-b141-be1c4263ed3a",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "content": "## Daily Processing",
+        "height": 780,
+        "width": 4320,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -400
+      ],
+      "id": "207b13fa-671c-41e2-ae71-57ddb46f8c6d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Review & Post",
+        "height": 1280,
+        "width": 4320,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        480
+      ],
+      "id": "4de0f8f6-14bc-40ed-911f-e899241af85a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3620,
+        -40
+      ],
+      "id": "066c9810-f2b3-4fa8-a2ca-f131a024374c",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        1240
+      ],
+      "id": "d88ee8a7-fd63-42cd-bdaa-24a8c5829c91",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "jsCode": "let hasFailure = false;\n\nfor (const item of items) {\n  // Adjust this condition to fit your logic\n  if (item.json.status !== 'success') {\n    hasFailure = true;\n    break;\n  }\n}\n\nreturn [\n  {\n    json: {\n      anyFailure: hasFailure ? 'yes' : 'no'\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3180,
+        800
+      ],
+      "id": "b901b8b6-5a14-4431-918a-cea2ef543a8d",
+      "name": "Check for failures"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "99956f6b-4526-4d32-9207-2115cc2cca99",
+              "leftValue": "anyFailure",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3400,
+        800
+      ],
+      "id": "d6fa602b-3269-410e-a2da-1d0909e4184f",
+      "name": "Check for any failure"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "U07L5S16L2J",
+          "mode": "list",
+          "cachedResultName": "david.ten"
+        },
+        "messageType": "block",
+        "blocksUi": "{\n\t\"blocks\": [\n\t\t{\n\t\t\t\"type\": \"section\",\n\t\t\t\"text\": {\n\t\t\t\t\"type\": \"mrkdwn\",\n\t\t\t\t\"text\": \"*Comment responses are ready to be reviewed!*\\n\\n<https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?gid=1992319363#gid=1992319363|View the Google Sheet here>\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"type\": \"context\",\n\t\t\t\"elements\": [\n\t\t\t\t{\n\t\t\t\t\t\"type\": \"mrkdwn\",\n\t\t\t\t\t\"text\": \"➡️ *Reply to this thread to continue processing.*\"\n\t\t\t\t}\n\t\t\t]\n\t\t}\n\t]\n}",
+        "text": "Revisions have ",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3840,
+        -40
+      ],
+      "id": "4d6f89fc-6dbc-419b-af4e-b490ccce1bb7",
+      "name": "Slack | Ready for Review",
+      "webhookId": "1283d4a3-2e94-4009-9d59-1004882f4a65",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "UJvnFE9GxJg1FAkF",
+          "name": "Marketing Assistant | Lease End"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "U07L5S16L2J",
+          "mode": "list",
+          "cachedResultName": "david.ten"
+        },
+        "messageType": "block",
+        "blocksUi": "{\n\t\"blocks\": [\n\t\t{\n\t\t\t\"type\": \"section\",\n\t\t\t\"text\": {\n\t\t\t\t\"type\": \"mrkdwn\",\n\t\t\t\t\"text\": \"*Comment responses have been revised!*\\n\\n<https://docs.google.com/spreadsheets/d/1YFAoRzfxOiH96GZfVqX9MaCC91FNFPLQEBEaG_EfbJQ/edit?gid=1992319363#gid=1992319363|View the Google Sheet here>\"\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"type\": \"context\",\n\t\t\t\"elements\": [\n\t\t\t\t{\n\t\t\t\t\t\"type\": \"mrkdwn\",\n\t\t\t\t\t\"text\": \"➡️ *Reply to this thread to continue processing.*\"\n\t\t\t\t}\n\t\t\t]\n\t\t}\n\t]\n}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1420,
+        1240
+      ],
+      "id": "596f3119-b240-4abe-8bc9-edb84ec0d0e2",
+      "name": "Slack | Revisions Done",
+      "webhookId": "1283d4a3-2e94-4009-9d59-1004882f4a65",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "UJvnFE9GxJg1FAkF",
+          "name": "Marketing Assistant | Lease End"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "U07L5S16L2J",
+          "mode": "list",
+          "cachedResultName": "david.ten"
+        },
+        "text": "There seems to be an error while posting the comment replies!",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3840,
+        700
+      ],
+      "id": "d589f618-980b-428d-8e88-47aa7e600535",
+      "name": "Slack | Errors report",
+      "webhookId": "1283d4a3-2e94-4009-9d59-1004882f4a65",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "UJvnFE9GxJg1FAkF",
+          "name": "Marketing Assistant | Lease End"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "U07L5S16L2J",
+          "mode": "list",
+          "cachedResultName": "david.ten"
+        },
+        "text": "All comment replies have been made successfully!",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3840,
+        900
+      ],
+      "id": "9de28fa0-47a4-40f2-9169-2896eca51376",
+      "name": "Slack | Success Report",
+      "webhookId": "1283d4a3-2e94-4009-9d59-1004882f4a65",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "UJvnFE9GxJg1FAkF",
+          "name": "Marketing Assistant | Lease End"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        980,
+        920
+      ],
+      "id": "dbed8504-a7b8-4e20-8481-fa433a79103e",
+      "name": "Wait1",
+      "webhookId": "c93fa17e-c9e2-413d-9cad-b87fb9a86051"
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        1240
+      ],
+      "id": "7bdd96fb-0e67-4153-9e98-672f99b706b5",
+      "name": "Wait2",
+      "webhookId": "e079eeab-15ce-4ee2-94c3-fbde0aaa23b1"
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2780,
+        520
+      ],
+      "id": "14ba8877-0114-47d7-9238-a8c9bc0d2d18",
+      "name": "Wait3",
+      "webhookId": "846ac7a3-36b6-4f31-a14e-1fc00689f6e1"
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        660
+      ],
+      "id": "8afc41a7-db19-4ce4-b9ba-975f601d73b2",
+      "name": "Wait4",
+      "webhookId": "9b9d8b58-16f5-4ce5-942e-b345b6ac90d5"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "done"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3620,
+        700
+      ],
+      "id": "f34a9f78-6f31-42df-aa69-9efebb6736af",
+      "name": "Aggregate2"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "done"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3620,
+        900
+      ],
+      "id": "f564825a-5034-4f00-86db-97e3a4471582",
+      "name": "Aggregate3"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -100,
+        1100
+      ],
+      "id": "0e174a33-2522-4ffa-97db-6942dd8fc7e7",
+      "name": "Schedule Trigger1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Post DSPy Response": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Post Comment Mod Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB API | Get Comments": {
+      "main": [
+        [
+          {
+            "node": "Parse All Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DSPy API | Add New Post ID's": {
+      "main": [
+        [
+          {
+            "node": "DSPy API | Get All Active Post ID's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB API | Get New Posts": {
+      "main": [
+        [
+          {
+            "node": "Parse New Post ID's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DSPy API | Get All Active Post ID's": {
+      "main": [
+        [
+          {
+            "node": "Parse All Post ID's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse All Comments": {
+      "main": [
+        [
+          {
+            "node": "Filter By Unreplied Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse All Post ID's": {
+      "main": [
+        [
+          {
+            "node": "FB API | Get Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse New Post ID's": {
+      "main": [
+        [
+          {
+            "node": "Filter Past 14 Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm Unreplaced Comments": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "DSPy API | Add New Post ID's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Comment Mod Log": {
+      "main": [
+        [
+          {
+            "node": "Wait 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Comment Mod Log": {
+      "main": [
+        [
+          {
+            "node": "Confirm Unreplaced Comments",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter By Unreplied Comments": {
+      "main": [
+        [
+          {
+            "node": "Confirm Unreplaced Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "FB API | Get New Posts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check Comment Mod Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Post DSPy Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DSPy API | Post Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Past 14 Days": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DSPy API | Post Comment": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Feedback": {
+      "main": [
+        [
+          {
+            "node": "Check if Saved to Training",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Revised Response": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Branch Approved Action": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FB API | Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FB API | React",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if New Posted Action": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Branch Approved Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Saved to Training": {
+      "main": [
+        [
+          {
+            "node": "Check if New Posted Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DSPy API | Save to Training Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DSPy API | Process Feedback": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DSPy API | Save to Training Data": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB API | Delete": {
+      "main": [
+        [
+          {
+            "node": "Check if Action Successful",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✔ Saved to Training": {
+      "main": [
+        [
+          {
+            "node": "Check if New Posted Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Action Successful": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB API | React": {
+      "main": [
+        [
+          {
+            "node": "Check if Action Successful",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB API | Respond": {
+      "main": [
+        [
+          {
+            "node": "5 Sec Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Successful Action": {
+      "main": [
+        [
+          {
+            "node": "✔ Executed | 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Error | 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5 Sec Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Check if Successful Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FB API | Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [],
+        [],
+        [
+          {
+            "node": "DSPy API | Process Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Slack | Ready for Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Slack | Revisions Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✔ Executed": {
+      "main": [
+        [
+          {
+            "node": "Check for failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report Error": {
+      "main": [
+        [
+          {
+            "node": "Check for failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✔ Executed | 2": {
+      "main": [
+        [
+          {
+            "node": "Check for failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report Error | 2": {
+      "main": [
+        [
+          {
+            "node": "Check for failures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for failures": {
+      "main": [
+        [
+          {
+            "node": "Check for any failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for any failure": {
+      "main": [
+        [
+          {
+            "node": "Aggregate2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aggregate3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "✔ Saved to Training",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Append Revised Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "✔ Executed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Report Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate2": {
+      "main": [
+        [
+          {
+            "node": "Slack | Errors report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate3": {
+      "main": [
+        [
+          {
+            "node": "Slack | Success Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack | Ready for Review": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Check Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aa2df9f2-220d-4cd0-bf19-f2c98ce32136",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de3505d9d7db341c13e1bf9e2817ae556e4aade0b912d2a8e954e81d9e788070"
+  },
+  "id": "VdpNPAroRwXq3iZO",
+  "tags": []
+}
